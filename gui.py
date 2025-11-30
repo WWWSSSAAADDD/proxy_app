@@ -2,22 +2,31 @@ import queue
 import tkinter as tk
 from tkinter import scrolledtext
 import sys
-import os
 
 # 消除windows开启子进程使用spawn而非fork模式的影响
 from multiprocessing import freeze_support
-
-# Add parent directory to sys.path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import my_rules_engine
 import my_proxy_engine
 from time_set import TimeAndRestManager
 
+
+# TODO:把rules_engine,proxy_engine放在gui类内部实例化，
+#      这样生命周期更清晰
+# TODO:gui太庞大了，承担了视图创建和控制器逻辑，该用MCV模式，把View和Command封装成类
+# TODO:命名风格改进
+# TODO:该用标准的Docstrings
+# TODO:将rules_engine,proxy_engine放在类里面创建并设置成属性,防止multiprocessing的影响
+# TODO:缺少URL,CSS,Time的输入检验
+# TODO:日志窗口更新refresh逻辑改用队列监听或after idle
+# TODO:UI美化
+
+
+
+
+# gui用到的一些engine
 rules_engine = my_rules_engine.RulesEngine()
-
 proxy_engine = my_proxy_engine.ProxyEngine()
-
 # time_rest_manager 在类里面创建
 
 class ProxyApp:
@@ -27,10 +36,10 @@ class ProxyApp:
         initialize frames and some layout attributes
         """
         self.options_frame = None
-        #########
+        
         self.option_button_padding = None
         self.option_button_size = None
-        #########
+        
         self.cur_option_in_option_frame = None
         self.proxy_option_button = None
         self.rules_option_button = None
@@ -42,7 +51,7 @@ class ProxyApp:
         self.proxy_frame = None
         self.mannual_start_proxy_frame = None
         self.auto_start_proxy_frame = None
-        # 特定时间自动生效功能需要的属性
+        
         self.proxy_turn_on = False
 
         self.rules_frame = None
@@ -71,7 +80,6 @@ class ProxyApp:
         self.rules_frame.pack_forget()
         self.log_frame.pack_forget()
 
-        # 在这里设置初始页面
         self.show_proxy_frame()
         
 
@@ -96,7 +104,6 @@ class ProxyApp:
         #
         """
 
-        # TODO
         self.create_proxy_option_button(options_frame)
         self.create_rules_option_button(options_frame)
         self.create_log_option_button(options_frame)
@@ -114,7 +121,6 @@ class ProxyApp:
         self.widge_frame = tk.Frame(root)
         self.widge_frame.pack(fill="both")
 
-        # TODO
         self.create_proxy_frame(self.widge_frame)
         
         self.create_rules_frame(self.widge_frame)
@@ -179,8 +185,6 @@ class ProxyApp:
             except queue.Empty:
                 break
 
-
-    # TODO:
     def add_log_message(self, log_message):
         """
         #   parameter: log_area: ScrolledText
@@ -231,10 +235,7 @@ class ProxyApp:
         self.rules_frame = tk.Frame(widge_frame)
         self.rules_frame.pack(fill="both")
 
-        # TODO:
         self.create_rules_frame_content(self.rules_frame)
-
-
 
     def create_proxy_frame_content(self, proxy_frame: tk.Frame):
         """
@@ -256,7 +257,7 @@ class ProxyApp:
         self.create_countdown_force_rest_frame_content(self.countdown_force_rest_frame)
 
         # TODO:
-        # 这里以后修改一下封装方式，太丑了这样
+        # 以后统一修改成在gui类内部进行示例，并设置成属性
         #
         # time_rest_manager 的创建
         self.time_rest_manager = TimeAndRestManager(
@@ -456,7 +457,7 @@ class ProxyApp:
 
 
         def unable_to_write_entry(*args):
-            self.add_log_message("当前添加规则模式变量为：", self.add_rules_mode_var.get())
+            self.add_log_message(f"当前添加规则模式变量为：{self.add_rules_mode_var.get()}")
             if self.add_rules_mode_var.get() == "1":
                 # print("进入if语句")
                 self.css_entry.delete(0, tk.END)
@@ -490,11 +491,9 @@ class ProxyApp:
             # print("您已添加屏蔽元素规则，新的规则列表如下：")
             # print(rules_engine.get_all_rules())
         
-        # TODO:
         # 刷新self.show_rules:listbox
         self.refresh_show_rules_listbox()
 
-        # TODO:
         # refresh_proxy
         proxy_engine.refresh_proxy_process()
 
@@ -663,17 +662,13 @@ if __name__ == "__main__":
 
     freeze_support()
     
-
-    # 创建主窗口
     root = tk.Tk()
-    # 实例化 APP
     app = ProxyApp(root)
     
     # 退出时自动关闭代理
     import atexit
     atexit.register(proxy_engine.stop_proxy_process)
 
-    # 进入 GUI 主循环 (前台服务员开始上班)
     try:
         root.mainloop()
     finally:

@@ -45,6 +45,9 @@ def get_filter_elements_rules_map(filepath):
     for element in rules_list:
         temp_list = element.split("##")
 
+        if len(temp_list) < 2:
+            continue
+
         domain = temp_list[0].strip()
         selector = temp_list[1].strip()
         # print("当前的selector：" + selector)

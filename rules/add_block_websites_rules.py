@@ -8,6 +8,7 @@ def add_input_into_file(filepath):
     # get domain input
     # write it into the file
 
+    block_websites_rules = get_block_websites_rules_list(filepath)
     with open(filepath, "a") as f:
 
         while True:
@@ -16,7 +17,6 @@ def add_input_into_file(filepath):
                 break
             print("\n")
 
-            block_websites_rules = get_block_websites_rules_list(filepath)
             if domain in block_websites_rules:
                 print("您添加的域名已经在屏蔽规则中,本次添加无效")
             else:

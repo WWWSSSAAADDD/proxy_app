@@ -7,7 +7,9 @@ def add_input_into_file(filepath):
     # input for domain and selector
     # add them into file
     # check DONE and "" to exit
-
+    
+    filter_elements_rules = get_filter_elements_rules_list(filepath)
+            
     with open(filepath, "a") as f:
 
         while True:
@@ -20,7 +22,6 @@ def add_input_into_file(filepath):
             print("\n")
             
             
-            filter_elements_rules = get_filter_elements_rules_list(filepath)
             if (domain + "##" + selector) in filter_elements_rules:
                 print("您添加的元素已经在屏蔽规则中，本次添加无效")
             else:

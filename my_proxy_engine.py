@@ -6,6 +6,18 @@ from proxy_addon import MyBlocker
 from winproxy import ProxySetting
 import time
 
+# TODO:把需要的其他类示例放在ProxyEngine里示例，确保清晰的生命周期
+# TODO:start_proxy_process在开始时，强制调用self.stop_proxy_process()确保每次启动前资源已经释放
+# TODO:start_proxy_server在proxy_process.start()之后再调用
+# TODO:把代理地址从__init__提取出来，通过加载自配置文件来设置
+# TODO:创建constants.py文件，定义MODE_URL_BLOCK = "1",MODE_ELEMENT_BLOCK = "2"
+# TODO:不应该在__init__中创建Process，应该在start_proxy_process()中创建并启动，放置Windows中由于spawn导致的崩溃
+# TODO:stop_proxy_process()不够安全
+# TODO:子进程异常不会写报错日志
+# TODO:日志系统架构升级成logging
+# TODO:屏蔽模式1,2绑定在addon中，扩展性不够好，未来改成读取配置文件
+
+
 proxy_setting = ProxySetting()
 
 class ProxyEngine():

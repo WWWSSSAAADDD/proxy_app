@@ -5,6 +5,20 @@ from rules import check_block_websites_rules
 from rules import check_filter_elements_rules
 import utils
 
+
+# TODO:在refresh_website_rules_file,refresh_elements_rules_file
+#      等文件IO方法中缺少异常处理，不会返回报错日志
+# TODO:文件读写频率高，每次删除增加规则都会重写整个文件（添加一个保存规则功能，在关闭程序或者保存规则时在重写文件）
+# TODO:proxy_engine,rules_engine规则同步效率低（改成共享规则数据）（multiprocessing.Manager().dict()在主进程gui和代理进程proxy之间共享数据)
+# TODO:未采用原子写入，可能损坏规则文件（采用temp文件 + replace）
+# TODO:add_elements_rules未验证CSS selector正确性
+# TODO:remove_website_rules,remove_element_rules无异常处理（空文件，解码失败，路径不存在）
+# TODO:用json代替txt文件存储规则
+# TODO:加入规则版本控制，避免误删
+
+
+
+
 website_rules_filepath = utils.block_websites_rules_filepath
 elements_rules_filepath = utils.filter_elements_rules_filepath
 
